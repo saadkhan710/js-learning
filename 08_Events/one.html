@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>htnml Events </title>
+</head>
+<body style="background-color: #414141; color: aliceblue;">
+    <h2>Amazing image</h2>
+    <div>
+        <ul id="images">
+            <li><img width="200px" id="photoshop" src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="photoshop"></li>
+            <li><img width="200px" id="japan" src="https://images.pexels.com/photos/3532553/pexels-photo-3532553.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="river" src="https://images.pexels.com/photos/3532551/pexels-photo-3532551.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="owl" src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="" ></li>
+            <li><img width="200px" id="prayer" src="https://images.pexels.com/photos/2522671/pexels-photo-2522671.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+   </div>
+   <script>
+        // document.getElementById("owl").addEventListener("click",function(e){
+        //     alert("Clicked on Owl again")
+        // })
+
+        // Event Propagation: Event bubbling and Event capturing
+
+        // document.getElementById("images").addEventListener("click",function(e){
+        //     console.log("Clicked inside ul")
+        // },false)
+        
+        // document.getElementById("owl").addEventListener("click",function(e){
+        //     console.log("clicked on owl image")
+        // },false)  deafult is false bubbling, it will bubble up from bottom to top
+
+        // if I what to stop bubbling 
+
+
+        // document.getElementById("google").addEventListener("click",function(e){
+        //     console.log("clicked on google")
+        //     e.preventDefault()
+        // },false)   it will also prevent defult behaviour of bubbling
+
+        // document.getElementById("google").addEventListener("click",function(e){
+        //     e.preventDefault()
+        //     e.stopPropagation()
+        //     console.log("Clicked on google")
+        // })
+        
+        document.getElementById("images").addEventListener("click",function(e){
+            if (e.target.tagName === "IMG"){
+                console.log(e.target.id)
+                let remove = e.target.parentNode
+                remove.remove()
+            } 
+        
+        })
+
+        // document.getElementById("river").addEventListener("click",function(e){
+        //     e.stopPropagation()
+        //     console.log("clicked on river image")
+        // },false)  // true is for Capture phase, it will run from top to bottom
+
+        // document.getElementById("google").addEventListener("click",function(e){
+        //     e.preventDefault() // it will prevent the default action of the link
+        //     console.log("clicked on google link")
+        // },false)
+
+
+        
+
+        // document.getElementById("images").addEventListener("click",function(e){
+        //     console.log(e.target.tagName)
+        //     if (e.target.tagName === "IMG"){
+        //         console.log(e.target.id)
+        //         removeElement = e.target.parentElement
+        //         removeElement.remove()
+        //     }     
+        // },false)
+
+    </script>
+    </body>
+
+</html>
+
+
