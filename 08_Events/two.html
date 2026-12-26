@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai aur code</h1>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    const say_saad = function(){
+        console.log("Saad")
+    }
+    setTimeout(say_saad,2000)
+
+
+
+    const change_H1 = function(){
+      document.querySelector("h1").innerHTML = "Best JS Course on Youtube"  
+    }
+
+    const reference_T1 = setTimeout(change_H1,2000)
+
+    document.querySelector("#stop").addEventListener("click",function(){
+        console.log("Clicked")
+        clearTimeout(reference_T1)
+    })
+
+    
+
+    
+
+    
+
+    
+    
+</script>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai aur JS</h1>
+    <button id="stop">Stop</button>
+    <button id="start">Start</button>
+</body>
+<script>
+
+const randomcolor = function(){
+    const hex = "0123456789ABCDEF";
+    let color =  "#";
+    for (i=0; i<6; i++){
+        color += hex[Math.floor(Math.random() * 16)];
+    }
+    return color;
+};
+
+let startBG;
+
+const startchangingcolor = function(){
+
+    const changeBG = function(){
+        document.body.style.backgroundColor = randomcolor()
+    }
+
+    if(startBG == null)
+    startBG = setInterval(changeBG, 1000)
+    
+}
+
+
+const stopchangingcolor = function(){
+    clearInterval(startBG)
+    startBG = null
+}
+
+document.querySelector("#start").addEventListener("click",startchangingcolor)
+document.querySelector("#stop").addEventListener("click",stopchangingcolor)
+
+</script>
+</html>
