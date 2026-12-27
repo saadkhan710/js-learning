@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card {
+            width: 250px;                       /* limits the card size */
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            transition: 0.3s;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+        }
+
+        .card img {
+            width: 100%;                        /* fills the card, not the page */
+            display: block;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .container {
+            padding: 2px 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Get info-card from API</h1>
+    <button id="start">Start</button>
+    <div id="output"></div>
+
+    <script>
+        document.querySelector("#start").addEventListener("click", function () {
+            const xhr = new XMLHttpRequest();
+            const URL = "https://api.github.com/users/saadkhan710";
+
+            xhr.open("GET", URL);
+
+            xhr.onreadystatechange = function () {
+                console.log(xhr.readyState);
+
+                if (xhr.readyState === 4) {
+                    const data = JSON.parse(xhr.responseText);
+                    document.getElementById("output").innerHTML = `
+                        <div class="card">
+                            <img src="${data.avatar_url}" alt="Avatar">
+                            <div class="container">
+                                <h4><b>${data.login}</b></h4>
+                                <p>${data.id}</p>
+                            </div>
+                        </div>
+                    `;
+                }
+            };
+
+            xhr.send();
+        });
+    </script>
+</body>
+</html>
